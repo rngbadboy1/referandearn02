@@ -1,0 +1,12 @@
+RewriteEngine On
+RewriteBase /
+
+# Protect internal files
+RewriteRule ^users\.json$ - [F]
+RewriteRule ^bot\.php$ - [F]
+RewriteRule ^composer\.(json|lock)$ - [F]
+
+# Route API and UI requests to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
